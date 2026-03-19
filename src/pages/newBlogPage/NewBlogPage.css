@@ -1,0 +1,48 @@
+.blog-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.blogpost-header {
+    margin: 40px 50px 20px 50px;
+}
+
+.blog-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: 1000px;
+    gap: 50px;
+    margin: 50px 50px;
+}
+
+.label-input-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.label-input-container input {
+    width: 800px;
+}
+
+.label-input-container textarea {
+    width: 800px;
+    height: 400px;
+}
+
+.form-button-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-button-container button {
+    width: 200px;
+}

@@ -14,3 +14,49 @@
 .page-container img {
     width: 500px;
 }
+
+.navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2C2F39;
+}
+
+.navbar-logo-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    height: 80px;
+}
+
+.navbar-logo {
+    max-height: 60%;
+}
+
+.navbar-links {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    margin-right: 50px;
+}
+
+.navbar-links li {
+    list-style: none;
+}
+
+.active-menu-link {
+    border-bottom: 1px solid #38E991;
+    color: #38E991;
+    text-decoration: none;
+}
+
+.default-menu-link {
+    border-bottom: none;
+    color: white;
+    text-decoration: none;
+}

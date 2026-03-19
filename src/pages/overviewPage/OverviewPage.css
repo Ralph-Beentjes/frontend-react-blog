@@ -1,0 +1,15 @@
+.overview-page {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    margin-left: 50px;
+}
+
+.overview-header {
+    margin: 40px 0 40px 0;
+}
+
+.posts-list li {
+    list-style: none;
+}
