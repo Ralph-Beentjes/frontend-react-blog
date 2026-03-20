@@ -1,10 +1,14 @@
 import {useState} from "react";
 import './NewBlogPage.css'
 import ReadTimer from "../../helpers/ReadTimer.jsx";
-import {useNavigate} from "react-router-dom";
+import axios from "axios";
+import Alert from '@mui/material/Alert';
+import { Link } from 'react-router-dom';
 
 function NewBlogPage() {
-    const navigate = useNavigate();
+    const [alert, toggleAlert] = useState(false);
+    const [alertWrong, toggleAlertWrong] = useState(false);
+    const [newPostId, setNewPostId] = useState(null);
     const [formState, setFormState] = useState({
         title: '',
         subtitle: '',
@@ -16,10 +20,30 @@ function NewBlogPage() {
         shares: 0,
     })
 
-    function submitFormState(e) {
+    async function submitFormState(e) {
         e.preventDefault();
-        console.log(formState);
-        navigate("/all-blogs");
+        toggleAlertWrong(false);
+        try {
+            const response = await axios.post('https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts', {
+                title: formState.title,
+                subtitle: formState.subtitle,
+                author: formState.author,
+                content: formState.content,
+                created: new Date(),
+                readTime: 0,
+                comments: 0,
+                shares: 0,
+            }, { headers: {
+                    Accept: 'application/json',
+                    'novi-education-project-id': '2eacacd0-4cc3-4c05-8b86-ae7fa8bed51e'
+                }});
+            console.log(response);
+            setNewPostId(response.data.id);
+            toggleAlert(true);
+        } catch(e) {
+            console.error(e);
+            toggleAlertWrong(true);
+        }
     }
 
     function handleChange(e) {
@@ -55,6 +79,8 @@ function NewBlogPage() {
                     <button type="submit">Verzenden</button>
                 </div>
             </form>
+            {alert && <Alert severity="success">De blogpost is succesvol toegevoegd. Je kunt deze <Link to={`/posts/${newPostId}`}>hier bekijken</Link>.</Alert>}
+            {alertWrong && <Alert severity="error">Er ging iets mis, probeer het opnieuw.</Alert>}
         </div>
     )
 }
